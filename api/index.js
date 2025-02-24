@@ -29,13 +29,13 @@ app.use(express.json());
 
 app.get('/feedback', async (req, res) => {
     try {
-        const response = await bd.collection("feedback").orderBy("ordem", "asc").get();
+        const response = await bd.collection("feedback").get();
         const feedback = response.docs.map(doc => ({
             id: doc.id, ...doc.data(),
         }));
         console.log(feedback)
         res.status(200).json({ feedback });
-        console.log('Cartões devolvidos com sucesso!')
+        console.log('Feedback devolvidos com sucesso!')
     } catch (e) {
         console.log(e);
         res.status(500).json({ mensagem: 'Erro' + e })
@@ -46,12 +46,12 @@ app.get('/feedback', async (req, res) => {
 app.post('/feedback', async (req, res) => {
     const { titulo, descricao} = req.body
     if (!titulo) {
-        res.status(400).json({ mensagem: 'titulo do cartão inválido!' })
+        res.status(400).json({ mensagem: 'titulo do feedback inválido!' })
         console.log('Novo cartao não cadastrado')
     }
     else if (!descricao) {
-        res.status(400).json({ mensagem: 'descricao do cartão inválido!' })
-        console.log('Novo cartao não cadastrado')
+        res.status(400).json({ mensagem: 'descricao do feedback inválido!' })
+        console.log('Novo feedback não cadastrado')
     } else {
         try {
             const novoFeedbackRef = await bd.collection('feedback').add({

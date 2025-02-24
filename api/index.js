@@ -59,11 +59,11 @@ app.post('/feedback', async (req, res) => {
                 descricao: descricao,
                 criadoEm: admin.firestore.FieldValue.serverTimestamp()
             })
-            res.status(201).json({ mensagem: 'Cartao cadastrado com sucesso', id: novoFeedbackRef.id })
+            res.status(201).json({ mensagem: 'Feedback cadastrado com sucesso', id: novoFeedbackRef.id })
             console.log('Novo feedback cadastrado com ID:', novoFeedbackRef.id)
         } catch (error) {
-            console.error('Erro ao cadastrar cartão!', error)
-            res.status(500).json({ mensagem: 'Erro ao cadastrar cartão' })
+            console.error('Erro ao cadastrar feedback!', error)
+            res.status(500).json({ mensagem: 'Erro ao cadastrar feedback' })
         }
     }
 })

@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:feedback_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: true
+  ai:
+    openai:
+      chat:
+        enabled: false
+
+app:
+  security:
+    jwt-secret: test-jwt-secret-key-with-at-least-32-characters-long!
+    cors-allowed-origins: http://localhost:4200
+  ai:
+    enabled: false
+  rate-limit:
+    max-requests: 5
+    window-seconds: 60

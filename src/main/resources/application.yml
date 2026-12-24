@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:8082}
+  port: ${PORT:${SERVER_PORT:8082}}
 
 spring:
   application:
@@ -8,6 +8,9 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/portfolio_feedback}
     username: ${DB_USERNAME:portfolio}
     password: ${DB_PASSWORD:portfolio}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
   jpa:
     open-in-view: false
     hibernate:
@@ -17,6 +20,7 @@ spring:
         format_sql: false
   flyway:
     enabled: true
+    table: flyway_schema_history_feedback
     locations: classpath:db/migration
   ai:
     openai:
